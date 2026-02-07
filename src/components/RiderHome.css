@@ -1,0 +1,316 @@
+/* 1. DASHBOARD ROOT */
+.rider-dashboard {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    font-family: 'Inter', sans-serif;
+    overflow: hidden; 
+}
+
+/* 2. UBER-STYLE NAVIGATION */
+.rider-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 40px;
+    border-bottom: 1px solid #eee;
+    z-index: 100;
+}
+
+.brand-logo { font-size: 1.5rem; font-weight: 900; color: #000; }
+.logo-3d { color: #10B981; font-weight: 300; }
+
+.nav-right { display: flex; align-items: center; gap: 20px; }
+
+/* Activity Button */
+.btn-activity-visible {
+    background: #EEEEEE;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #000;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: background 0.2s;
+}
+
+.btn-activity-visible:hover { background: #E2E2E2; }
+
+/* Profile Trigger */
+.user-profile-visible-trigger {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    background: #EEEEEE;
+    padding: 6px 14px;
+    border-radius: 30px;
+    transition: background 0.2s;
+}
+
+.avatar-visible {
+    width: 32px;
+    height: 32px;
+    background: #cbcbcb;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    color: #000;
+}
+
+.arrow-down-bold { font-size: 10px; color: #000; font-weight: 900; }
+
+/* 3. MAIN CONTENT LAYOUT */
+.main-content {
+    flex: 1;
+    display: flex;
+    position: relative;
+}
+
+.booking-panel {
+    width: 420px;
+    padding: 30px 20px;
+    box-shadow: 10px 0 30px rgba(0,0,0,0.05);
+    z-index: 10;
+    overflow-y: auto;
+    background: #fff;
+}
+
+.map-panel {
+    flex: 1;
+    z-index: 1;
+}
+
+/* 4. BOOKING FORM ELEMENTS */
+.promo-banner {
+    background: #EBF7F1;
+    color: #065F46;
+    padding: 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    margin-bottom: 25px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.panel-title { font-size: 3rem; font-weight: 700; margin-bottom: 30px; letter-spacing: -1px; }
+
+.location-inputs {
+    background: #F6F6F6;
+    border-radius: 12px;
+    padding: 8px;
+    margin-bottom: 20px;
+}
+
+.input-row {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 12px;
+}
+
+.input-row input {
+    border: none;
+    background: transparent;
+    width: 100%;
+    font-size: 16px;
+    font-weight: 500;
+    outline: none;
+    color: #000;
+}
+
+.dot { width: 8px; height: 8px; background: #000; border-radius: 50%; }
+.square { width: 8px; height: 8px; background: #000; }
+
+.booking-options { display: flex; gap: 10px; margin-bottom: 25px; }
+.option-select { flex: 1; background: #F6F6F6; padding: 12px; border-radius: 20px; display: flex; justify-content: space-between; font-size: 14px; cursor: pointer; }
+
+.btn-search {
+    width: 100%;
+    background: #000;
+    color: #fff;
+    border: none;
+    padding: 18px;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-search:hover { background: #333; }
+
+/* --- ACTIVITY SECTION STYLING (Newly Added) --- */
+.activity-section-overlay {
+    margin-top: 25px;
+    padding: 20px;
+    background: #fff;
+    border-radius: 12px;
+    border: 1px solid #eee;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.activity-section-overlay h3 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 15px;
+    color: #000;
+}
+
+.ride-list {
+    max-height: 250px;
+    overflow-y: auto;
+}
+
+.ride-card {
+    padding: 12px;
+    border-bottom: 1px solid #f6f6f6;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+/* Status Badges */
+.status-badge {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 4px;
+    width: fit-content;
+}
+
+/* Status Colors based on Database */
+.status-accepted { background: #D1FAE5; color: #065F46; } /* Green */
+.status-requested { background: #FEF3C7; color: #92400E; } /* Amber */
+.status-cancelled { background: #FEE2E2; color: #991B1B; } /* Red */
+.status-completed { background: #DBEAFE; color: #1E40AF; } /* Blue */
+
+.location-text { font-size: 13px; font-weight: 500; color: #333; }
+.fare-text { font-size: 16px; font-weight: 700; color: #000; }
+
+.close-btn {
+    border: none;
+    background: #eee;
+    padding: 6px 12px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* 5. PROFILE SIDE PANEL */
+.profile-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.4);
+    z-index: 2000;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.profile-side-panel {
+    width: 320px;
+    height: 100%;
+    background: #fff;
+    box-shadow: -10px 0 30px rgba(0,0,0,0.1);
+    padding: 40px 25px;
+    animation: slideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.panel-user-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; }
+.user-name { font-size: 26px; font-weight: 700; color: #000; }
+.large-avatar { width: 64px; height: 64px; background: #eee; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 32px; }
+
+/* Action Grid */
+.quick-action-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 30px;
+}
+
+.action-tile {
+    background: #F6F6F6;
+    padding: 15px 10px;
+    border-radius: 12px;
+    text-align: center;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.action-tile:hover { background: #eee; }
+.action-tile span { font-size: 24px; display: block; margin-bottom: 5px; }
+.action-tile p { font-size: 12px; font-weight: 600; color: #000; }
+
+/* Wallet Card */
+.wallet-card { background: #F6F6F6; padding: 20px; border-radius: 12px; margin-bottom: 30px; }
+.wallet-card .label { font-size: 14px; color: #555; font-weight: 500; }
+.wallet-card .balance { font-size: 24px; font-weight: 700; margin-top: 5px; color: #000; }
+
+.menu-item { padding: 16px 0; font-size: 16px; font-weight: 500; cursor: pointer; border-bottom: 1px solid #f0f0f0; color: #000; }
+.logout-text { color: #d93025 !important; margin-top: 30px; border: none; }
+
+@keyframes slideIn {
+    from { transform: translateX(100%); }
+    to { transform: translateX(0); }
+}
+
+/* SUGGESTIONS DROPDOWN */
+.suggestions-container {
+    background: #fff;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    margin-top: 5px;
+    max-height: 220px;
+    overflow-y: auto;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    animation: fadeIn 0.2s ease-out;
+}
+
+.suggestion-row {
+    padding: 14px 18px;
+    font-size: 14px;
+    color: #333;
+    cursor: pointer;
+    border-bottom: 1px solid #f9f9f9;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: background 0.2s;
+}
+
+.suggestion-row:hover { background: #F6F6F6; }
+
+/* LOADING STATE FOR SEARCH */
+.btn-search:disabled {
+    background: #666;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* MOBILE OPTIMIZATION */
+@media (max-width: 768px) {
+    .booking-panel {
+        width: 100%;
+        position: absolute;
+        bottom: 0;
+        height: 50vh;
+        border-radius: 20px 20px 0 0;
+    }
+    .main-content {
+        flex-direction: column-reverse;
+    }
+}
